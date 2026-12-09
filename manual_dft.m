@@ -3,6 +3,8 @@ function sp = manual_dft(x, Fs, fMax)
     % Fs   Sampling frequency
     % fMax Maximum frequency to analyze
     % sp   Spectrum results
+x = x(:).';
+fMax = min(fMax,Fs/2);
 
 N = length(x);
 t = (0:N-1)/Fs;
