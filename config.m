@@ -6,7 +6,8 @@ function cfg = config()
     cfg.N     = cfg.FsSim * cfg.T;      
 
     % Carrier parameter
-    cfg.fc    = 720;                    
+    cfg.fc    = 720;   
+    cfg.Ac = 1; 
 
     % ADC / PCM parameters
     cfg.FsADC = 40;                     
