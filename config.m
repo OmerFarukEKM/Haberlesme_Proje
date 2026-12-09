@@ -16,7 +16,8 @@ function cfg = config()
 
     % Conational AM parameters
     cfg.muList = [0.3, 0.6, 0.9];        
-    cfg.muOver = 1.4;                    
+    %cfg.muOver = 1.4;    
+    cfg.muOver = 2;    
 
     % Channel SNR and Monte Carlo parameters
     cfg.snrList = [-15, -10, -5, -2.5, 0, 2.5, 5, 10]; 
