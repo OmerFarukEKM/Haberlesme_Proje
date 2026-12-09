@@ -15,7 +15,7 @@ function cfg = config()
     cfg.Rb    = cfg.FsADC * cfg.nb;      
 
     % Conational AM parameters
-    cfg.muList = [0.3, 0.6, 0.9];        
+    cfg.muList = [0.3 0.6 0.9 2.0];      
     %cfg.muOver = 1.4;    
     cfg.muOver = 2;    
 
