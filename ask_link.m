@@ -106,7 +106,7 @@ function out = ask_link(msg, cfg, M, snrDb)
 
     dacIn = zeros(1, N);
     dacIn(adcIdx) = rxSamples * samplesPerAdc;
-    mHat = manual_filter(dacIn, 'lpf', cfg.lpfCutHz, cfg.FsSim);
+mHat = manual_filter(dacIn, 'lpf', cfg.lpfCutHz, cfg.FsSim, cfg.FsADC / 2);
 
     out.tTx           = t;
     out.tx            = tx;
