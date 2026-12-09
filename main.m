@@ -4,11 +4,6 @@ clear; clc; close all;
 cfg = config();
 rng(cfg.seed);
 
-figDir = fullfile(pwd, 'figures');
-if ~isfolder(figDir)
-    mkdir(figDir);
-end
-
 % Generating joint IMU message signal
 msg = make_message(cfg);
 
@@ -149,7 +144,7 @@ res.am.snrOutDb = amSnrOut;
 res.amDemo.inf  = am_link(msg, cfg, 0.6, inf);
 res.amDemo.over = am_link(msg, cfg, cfg.muOver, inf);
 
-% Generate Graphs and save figures/ folder
+% Call plot functions
 plot_ask_results(res, cfg);
 plot_am_spectrum(res, cfg);
 plot_comparison(res, cfg);
