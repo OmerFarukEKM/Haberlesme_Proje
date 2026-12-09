@@ -5,19 +5,17 @@ function cfg = config()
     cfg.T     = 1;                     
     cfg.N     = cfg.FsSim * cfg.T;      
 
-    % Carrier parameter
+    % Carrier parameters
     cfg.fc    = 720;   
-    cfg.Ac = 1; 
-
+    cfg.Ac = 1;
     % ADC / PCM parameters
     cfg.FsADC = 40;                     
     cfg.nb    = 6;                       
     cfg.Rb    = cfg.FsADC * cfg.nb;      
 
     % Conational AM parameters
-    cfg.muList = [0.3 0.6 0.9 2.0];      
-    %cfg.muOver = 1.4;    
-    cfg.muOver = 2;    
+    cfg.muList = [0.3, 0.6, 0.9];        
+    cfg.muOver = 2;                    
 
     % Channel SNR and Monte Carlo parameters
     cfg.snrList = [-15, -10, -5, -2.5, 0, 2.5, 5, 10]; 

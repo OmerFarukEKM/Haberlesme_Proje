@@ -17,10 +17,14 @@ ber4AskInf = calc_ber(ask4Inf.txBits, ask4Inf.rxBits);
 [nmseOokInf,  snrOokInf]  = calc_nmse(msg.m, ookInf.mHat,  cfg.validIdx);
 [nmse4AskInf, snr4AskInf] = calc_nmse(msg.m, ask4Inf.mHat, cfg.validIdx);
 
+adcIdx    = 1 : (cfg.FsSim / cfg.FsADC) : cfg.N;
+adcSqnrDb = 10 * log10(mean(msg.m(adcIdx).^2) / mean((msg.m(adcIdx) - ookInf.mQuant).^2));
+
 fprintf('ASK Unit Test Without Noise (snrDb = inf) \n');
-fprintf('OOK  : BER = %g (%s), idxMatch = %d, SQNR = %.2f dB\n', ...
+fprintf('ADC  : 6-bit Quantization SQNR = %.2f dB\n', adcSqnrDb);
+fprintf('OOK  : BER = %g (%s), idxMatch = %d, Output SNR = %.2f dB\n', ...
     berOokInf.ber, berOokInf.label, all(ookInf.txIdx == ookInf.rxIdx), snrOokInf);
-fprintf('4ASK : BER = %g (%s), idxMatch = %d, SQNR = %.2f dB\n\n', ...
+fprintf('4ASK : BER = %g (%s), idxMatch = %d, Output SNR = %.2f dB\n\n', ...
     ber4AskInf.ber, ber4AskInf.label, all(ask4Inf.txIdx == ask4Inf.rxIdx), snr4AskInf);
 
 % Joint SNR Scan and Monte Carlo Loop
@@ -122,7 +126,8 @@ res.msg           = msg;
 res.snrList       = cfg.snrList;
 res.askInf.ook    = ookInf;
 res.askInf.ask4   = ask4Inf;
-res.askInf.sqnrDb = snrOokInf;
+res.askInf.snrOutDb  = snrOokInf;
+res.askInf.adcSqnrDb = adcSqnrDb;
 
 res.ook.ber      = ookBer;
 res.ook.nErr     = ookErr;

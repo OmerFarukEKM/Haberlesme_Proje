@@ -5,7 +5,8 @@ function plot_ask_results(res, cfg)
     ask4 = res.askDemo.ask4;
 
     % ASK Time Domain 
-    f2 = figure('Name', 'Fig. 2 - ASK Time Domain', 'Position', [50, 50, 1100, 820], 'Color', 'w');
+    f2 = figure(2); clf(f2);
+    set(f2, 'Name', 'Fig. 2 - ASK Time Domain', 'Position', [50, 50, 1100, 820], 'Color', 'w');
     if exist('theme', 'file') == 2
         theme(f2, 'light');
     end
@@ -85,7 +86,8 @@ function plot_ask_results(res, cfg)
     xlabel('Time (s)'); ylabel('Magnitude'); legend('m(t)', 'mHat(t)', 'Location', 'eastoutside');
 
     % OOK vs Gray-Coded 4ASK BER vs Channel SNR 
-    f5 = figure('Name', 'Fig. 5 - OOK vs 4ASK BER', 'Position', [120, 120, 760, 500], 'Color', 'w');
+    f5 = figure(5); clf(f5);
+    set(f5, 'Name', 'Fig. 5 - OOK vs 4ASK BER', 'Position', [120, 120, 760, 500], 'Color', 'w');
     if exist('theme', 'file') == 2
         theme(f5, 'light');
     end
@@ -99,10 +101,12 @@ function plot_ask_results(res, cfg)
     sps2 = cfg.N / cfg.Rb;
     berThOok = 0.5 * erfc((A2 / 2) ./ sqrt(2 ./ (sps2 * snrLin)) / sqrt(2));
 
-    % Gray coded 4ASK
+    % Gray coded 4ASK (exact BER: 3/4*Q(u) + 1/2*Q(3u) - 1/4*Q(5u))
     A4 = res.askInf.ask4.scale;
     sps4 = cfg.N / (cfg.Rb / 2);
-    berTh4Ask = (3 / 4) * 0.5 * erfc((A4 / 6) ./ sqrt(2 ./ (sps4 * snrLin)) / sqrt(2));
+    u4 = (A4 / 6) ./ sqrt(2 ./ (sps4 * snrLin));
+    Q = @(x) 0.5 * erfc(x / sqrt(2));
+    berTh4Ask = 0.75 * Q(u4) + 0.5 * Q(3 * u4) - 0.25 * Q(5 * u4);
 
     idxOok  = res.ook.ber > 0;
     idx4Ask = res.ask4.ber > 0;
@@ -112,21 +116,18 @@ function plot_ask_results(res, cfg)
     semilogy(snrGrid, berThOok,  'b--', 'LineWidth', 1.2);
     semilogy(snrGrid, berTh4Ask, 'm--', 'LineWidth', 1.2);
 
-    zeroLines = {};
-    ookZeroIdx = find(res.ook.ber == 0);
-    if ~isempty(ookZeroIdx)
-        zeroLines{end+1} = sprintf('OOK %s (SNR >= %g dB)', ...
-            res.ook.label{ookZeroIdx(1)}, res.snrList(ookZeroIdx(1)));
-    end
-    ask4ZeroIdx = find(res.ask4.ber == 0);
-    if ~isempty(ask4ZeroIdx)
-        zeroLines{end+1} = sprintf('4ASK %s (SNR >= %g dB)', ...
-            res.ask4.label{ask4ZeroIdx(1)}, res.snrList(ask4ZeroIdx(1)));
-    end
-    if ~isempty(zeroLines)
-        text(max(res.snrList) + 0.5, 2.2e-5, zeroLines, ...
-            'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom', ...
-            'FontSize', 8.5, 'BackgroundColor', 'w', 'EdgeColor', [0.5 0.5 0.5]);
+    % Show 0/12000 at each exact zero-BER SNR point
+    for s = 1:length(res.snrList)
+        if res.ook.ber(s) == 0
+            semilogy(res.snrList(s), 2.5e-5, 'bv', 'MarkerSize', 5, 'HandleVisibility', 'off');
+            text(res.snrList(s), 3.3e-5, res.ook.label{s}, 'Color', 'b', ...
+                'FontSize', 7.5, 'HorizontalAlignment', 'center');
+        end
+        if res.ask4.ber(s) == 0
+            semilogy(res.snrList(s), 1.3e-5, 'mv', 'MarkerSize', 5, 'HandleVisibility', 'off');
+            text(res.snrList(s), 1.75e-5, res.ask4.label{s}, 'Color', 'm', ...
+                'FontSize', 7.5, 'HorizontalAlignment', 'center');
+        end
     end
 
     grid on;
