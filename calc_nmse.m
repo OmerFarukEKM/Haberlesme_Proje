@@ -1,5 +1,7 @@
-% NMSE: Normalized Mean Square Error PE/PM
 function [nmse, snrOutDb] = calc_nmse(m,mHat,validIdx)
+
+m = m(:).';
+mHat = mHat(:).';
 
 m = m(validIdx);
 mHat = mHat(validIdx);
