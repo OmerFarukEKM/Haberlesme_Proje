@@ -39,8 +39,8 @@ hold on;
 plot(snrList(valid),ookSnr(valid),'r-s','LineWidth',1.5);
 plot(snrList(valid),ask4Snr(valid),'g-^','LineWidth',1.5);
 
-yline(res.askInf.sqnrDb,'k--','Noise-Free ASK Reference', ...
-    'HandleVisibility','off');
+yline(res.askInf.snrOutDb, 'k--', 'Noise-Free ASK Reference', ...
+    'HandleVisibility', 'off');
 
 hold off;
 
